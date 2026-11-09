@@ -1,0 +1,14 @@
+services:
+  prometheus:
+    container_name: $CONTAINER_NAME
+    image: prom/prometheus:$VERSION
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - monitoring
+    volumes:
+      - $DATA_PATH/config:/etc/prometheus:ro
+      - prometheus_data:/prometheus
+
+volumes:
+  prometheus_data:

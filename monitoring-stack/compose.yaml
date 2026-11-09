@@ -1,0 +1,9 @@
+include:
+  - grafana/compose.yaml
+  - prometheus/compose.yaml
+  - loki/compose.yaml
+
+
+networks:
+  monitoring:
+    attachable: true

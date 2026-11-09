@@ -1,0 +1,13 @@
+services:
+  grafana:
+    container_name: $CONTAINER_NAME
+    image: grafana/grafana:$VERSION
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - monitoring
+      - web
+    volumes:
+      - $DATA_PATH/data:/var/lib/grafana
+      - $DATA_PATH/config:/etc/grafana:ro
+
