@@ -6,4 +6,6 @@ include:
 
 networks:
   monitoring:
+    name: monitoring
     attachable: true
+

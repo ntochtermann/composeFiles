@@ -6,6 +6,8 @@ services:
     restart: unless-stopped
     networks:
       - monitoring
+    ports:
+      - 3100:3100
     volumes:
       - $DATA_PATH/config:/etc/loki:ro
       - loki_data:/loki
