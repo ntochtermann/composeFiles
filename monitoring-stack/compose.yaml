@@ -8,4 +8,5 @@ networks:
   monitoring:
     name: monitoring
     attachable: true
-
+  web:
+    external: true

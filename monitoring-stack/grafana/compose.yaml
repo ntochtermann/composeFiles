@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     networks:
       - monitoring
+      - web
     volumes:
       - grafana_data:/var/lib/grafana
       - $DATA_PATH/config/provisioning:/etc/grafana/provisioning:ro

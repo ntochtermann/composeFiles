@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     networks:
       - monitoring
+      - web
     ports:
       - 3100:3100
     volumes:

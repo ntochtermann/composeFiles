@@ -12,6 +12,7 @@ services:
       - '--web.enable-lifecycle'
     networks:
       - monitoring
+      - web
     ports:
       - 9090:9090
     volumes:
