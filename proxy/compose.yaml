@@ -1,0 +1,31 @@
+services:
+  proxy:
+    container_name: $CONTAINER_NAME
+    image: ghcr.io/ntochtermann/caddy:$VERSION
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - web
+    healthcheck:
+      test: ["CMD", "caddy", "version"]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      start_interval: 5s
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
+      - "443:443/udp"
+    volumes:
+      - $DATA_PATH/caddy/:/etc/caddy/
+      - caddy_data:/data
+      - caddy_config:/config
+
+networks:
+  web:
+    name: web
+    attachable: true
+volumes:
+  caddy_data:
+  caddy_config:
