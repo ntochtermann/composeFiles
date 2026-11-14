@@ -10,6 +10,12 @@ services:
       - '--storage.tsdb.retention.time=30d'
       - '--web.enable-remote-write-receiver'
       - '--web.enable-lifecycle'
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:9090/-/healthy"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
     networks:
       - monitoring
       - web
