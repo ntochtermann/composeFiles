@@ -1,13 +1,10 @@
 # syntax=docker/dockerfile:1
 # sbx sandbox template: Ghidra + Kuna + REA (Reverse Engineer Anything) MCP
-# Build (Claude Code):  docker build -t docker.io/<namespace>/sbx-re-template:v1 .
-# Build (OpenCode):     docker build --build-arg BASE_IMAGE=docker.io/docker/sandbox-templates:opencode \
-#                         -t docker.io/<namespace>/sbx-re-opencode:v1 .
-# Run:    sbx run claude  --template docker.io/<namespace>/sbx-re-template:v1
-#         sbx run opencode --template docker.io/<namespace>/sbx-re-opencode:v1
-# The base image must match the agent passed to `sbx run` (the image must contain that agent's CLI).
-ARG BASE_IMAGE=docker.io/docker/sandbox-templates:claude-code-docker
-FROM ${BASE_IMAGE}
+# Build:  docker build -t docker.io/<namespace>/sbx-re-opencode:v1 .
+# Run:    sbx run opencode --template docker.io/<namespace>/sbx-re-opencode:v1
+# OpenCode-only template: the base image contains the OpenCode CLI, and `sbx run`
+# must be called with the matching agent (opencode).
+FROM docker.io/docker/sandbox-templates:opencode
 
 ARG GHIDRA_VERSION=12.1.4
 ARG KUNA_REPO=Noelo-Lab/kuna

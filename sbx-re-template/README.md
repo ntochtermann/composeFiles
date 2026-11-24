@@ -1,7 +1,7 @@
-# sbx-re-template
+# sbx-re-opencode
 
-A Docker Sandboxes (`sbx`) template image with a full AI-assisted reverse-engineering
-stack preinstalled:
+An OpenCode-only Docker Sandboxes (`sbx`) template image with a full AI-assisted
+reverse-engineering stack preinstalled:
 
 - **Ghidra 12.1.4** (`/opt/ghidra`, `GHIDRA_INSTALL_DIR` set) — pinned because REA's
   Ghidra provider requires Ghidra 12.1.4 with a 64-bit JDK 21 (both installed).
@@ -22,8 +22,8 @@ The sandbox microVM has no display, so use Ghidra headless (via REA or
 ## Build and publish
 
 ```bash
-docker build -t docker.io/<namespace>/sbx-re-template:v1 .
-docker push docker.io/<namespace>/sbx-re-template:v1
+docker build -t docker.io/<namespace>/sbx-re-opencode:v1 .
+docker push docker.io/<namespace>/sbx-re-opencode:v1
 ```
 
 Build-time network access is needed for `api.github.com`, `github.com`, and
@@ -32,42 +32,33 @@ Build-time network access is needed for `api.github.com`, `github.com`, and
 ## Run
 
 ```bash
-sbx run claude --template docker.io/<namespace>/sbx-re-template:v1
-```
-
-## Use a different agent (e.g. OpenCode)
-
-The base image must contain the agent you pass to `sbx run`. Build with
-`BASE_IMAGE` pointed at the matching `docker/sandbox-templates` variant and run with
-that agent:
-
-```bash
-docker build --build-arg BASE_IMAGE=docker.io/docker/sandbox-templates:opencode \
-    -t docker.io/<namespace>/sbx-re-opencode:v1 .
-docker push docker.io/<namespace>/sbx-re-opencode:v1
 sbx run opencode --template docker.io/<namespace>/sbx-re-opencode:v1
 ```
 
-Available variants include `claude-code(-docker)`, `codex`, `copilot`, `cursor-agent`,
-`gemini(-docker)`, `kiro`, `opencode`, and `shell` (see the
-[base images doc](https://docs.docker.com/ai/sandboxes/customize/author/base-images/)).
-If the variant has no npm (e.g. some minimal images), the Dockerfile installs
-`nodejs`/`npm` via apt before installing REA. For OpenCode, register the MCP server in
-`opencode.json` (`"mcp": {"rea": {"type": "local", "command": "rea", "args": ["mcp"]}}`)
-or run `rea setup` and pick OpenCode; provider API keys go through
-`sbx secret set <KEY>` / the sandbox proxy, not the image.
+This template is OpenCode-only: the base image is
+`docker/sandbox-templates:opencode` (which contains the OpenCode CLI), so always run it
+with `sbx run opencode`. If the base lacks npm, the Dockerfile installs `nodejs`/`npm`
+via apt before installing REA. Provider API keys go through `sbx secret set <KEY>` /
+the sandbox proxy, never the image.
 
 ## Register REA as an MCP server inside the sandbox
 
 Either let REA register itself:
 
 ```bash
-rea setup --client claude_code --yes    # or: --client opencode
+rea setup --client opencode --yes
 ```
 
-or merge [mcp/rea-mcp.json](mcp/rea-mcp.json) into the agent's MCP config
-(e.g. `claude mcp add --scope local rea -- rea mcp`; for OpenCode use the
-`opencode.json` `mcp` block shown above).
+or add the server to OpenCode's config (`opencode.json`, project or global):
+
+```json
+"mcp": {
+  "rea": { "type": "local", "command": "rea", "args": ["mcp"] }
+}
+```
+
+(see also [mcp/rea-mcp.json](mcp/rea-mcp.json) for clients using the generic
+`mcpServers` shape).
 
 Then ask the agent to investigate a binary, e.g. "use REA to decompile this ELF and
 explain `main`". Check readiness with `rea doctor --provider ghidra --json` (or
