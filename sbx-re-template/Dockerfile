@@ -1,8 +1,13 @@
 # syntax=docker/dockerfile:1
 # sbx sandbox template: Ghidra + Kuna + REA (Reverse Engineer Anything) MCP
-# Build:  docker build -t docker.io/<namespace>/sbx-re-template:v1 .
-# Run:    sbx run claude --template docker.io/<namespace>/sbx-re-template:v1
-FROM docker.io/docker/sandbox-templates:claude-code-docker
+# Build (Claude Code):  docker build -t docker.io/<namespace>/sbx-re-template:v1 .
+# Build (OpenCode):     docker build --build-arg BASE_IMAGE=docker.io/docker/sandbox-templates:opencode \
+#                         -t docker.io/<namespace>/sbx-re-opencode:v1 .
+# Run:    sbx run claude  --template docker.io/<namespace>/sbx-re-template:v1
+#         sbx run opencode --template docker.io/<namespace>/sbx-re-opencode:v1
+# The base image must match the agent passed to `sbx run` (the image must contain that agent's CLI).
+ARG BASE_IMAGE=docker.io/docker/sandbox-templates:claude-code-docker
+FROM ${BASE_IMAGE}
 
 ARG GHIDRA_VERSION=12.1.4
 ARG KUNA_REPO=Noelo-Lab/kuna
@@ -59,6 +64,9 @@ RUN if [ "$SWAP_DECOMPILER" = "true" ]; then \
       && install -m755 /usr/local/bin/kuna "$DEC_DIR/decompile"; \
     fi
 
-RUN npm install --global rea-agents
+RUN if ! command -v npm >/dev/null 2>&1; then \
+      apt-get update && apt-get install -y --no-install-recommends nodejs npm && rm -rf /var/lib/apt/lists/*; \
+    fi \
+    && npm install --global rea-agents
 
 USER agent

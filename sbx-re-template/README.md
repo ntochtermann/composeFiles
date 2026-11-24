@@ -35,20 +35,39 @@ Build-time network access is needed for `api.github.com`, `github.com`, and
 sbx run claude --template docker.io/<namespace>/sbx-re-template:v1
 ```
 
-Any agent supported by the base image works; the base is
-`docker/sandbox-templates:claude-code-docker`, so use it with `claude` (or build your
-own `FROM docker.io/docker/sandbox-templates:<other-agent>` variant).
+## Use a different agent (e.g. OpenCode)
+
+The base image must contain the agent you pass to `sbx run`. Build with
+`BASE_IMAGE` pointed at the matching `docker/sandbox-templates` variant and run with
+that agent:
+
+```bash
+docker build --build-arg BASE_IMAGE=docker.io/docker/sandbox-templates:opencode \
+    -t docker.io/<namespace>/sbx-re-opencode:v1 .
+docker push docker.io/<namespace>/sbx-re-opencode:v1
+sbx run opencode --template docker.io/<namespace>/sbx-re-opencode:v1
+```
+
+Available variants include `claude-code(-docker)`, `codex`, `copilot`, `cursor-agent`,
+`gemini(-docker)`, `kiro`, `opencode`, and `shell` (see the
+[base images doc](https://docs.docker.com/ai/sandboxes/customize/author/base-images/)).
+If the variant has no npm (e.g. some minimal images), the Dockerfile installs
+`nodejs`/`npm` via apt before installing REA. For OpenCode, register the MCP server in
+`opencode.json` (`"mcp": {"rea": {"type": "local", "command": "rea", "args": ["mcp"]}}`)
+or run `rea setup` and pick OpenCode; provider API keys go through
+`sbx secret set <KEY>` / the sandbox proxy, not the image.
 
 ## Register REA as an MCP server inside the sandbox
 
 Either let REA register itself:
 
 ```bash
-rea setup --client claude_code --yes
+rea setup --client claude_code --yes    # or: --client opencode
 ```
 
 or merge [mcp/rea-mcp.json](mcp/rea-mcp.json) into the agent's MCP config
-(e.g. `claude mcp add --scope local rea -- rea mcp`).
+(e.g. `claude mcp add --scope local rea -- rea mcp`; for OpenCode use the
+`opencode.json` `mcp` block shown above).
 
 Then ask the agent to investigate a binary, e.g. "use REA to decompile this ELF and
 explain `main`". Check readiness with `rea doctor --provider ghidra --json` (or
