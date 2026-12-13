@@ -7,7 +7,7 @@ working_dir: doco-cd
 compose_files: [compose.yaml]
 timeout: 120
 
-# ---
-# name: my-app
-# working_dir: app
-# compose_files: [compose.yaml]
+---
+name: my-app
+working_dir: app
+compose_files: [compose.yaml]
