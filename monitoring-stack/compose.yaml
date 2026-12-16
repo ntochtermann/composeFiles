@@ -1,8 +1,7 @@
 include:
-  - grafana/compose.yaml
+  # - grafana/compose.yaml
   - prometheus/compose.yaml
-  - loki/compose.yaml
-
+  # - loki/compose.yaml
 
 networks:
   monitoring:

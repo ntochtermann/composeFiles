@@ -1,14 +1,17 @@
 services:
   prometheus:
-    container_name: $CONTAINER_NAME
-    image: prom/prometheus:$VERSION
-    env_file: .env
+    container_name: prometheus
+    image: prom/prometheus:v3.17.0
     restart: unless-stopped
-    networks:
-      - monitoring
+    configs:
+      - source: prometheus_config
+        target: /etc/prometheus/prometheus.yml
     volumes:
-      - $DATA_PATH/config:/etc/prometheus:ro
       - prometheus_data:/prometheus
+
+configs:
+  prometheus_config:
+    file: ./prometheus.yaml
 
 volumes:
   prometheus_data:
