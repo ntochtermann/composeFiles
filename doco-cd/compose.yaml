@@ -12,7 +12,7 @@ services:
         - url: https://git.nick02.eu/nick/composefiles.git
           reference: main
           interval: 300
-      SECRET_PROVIDER: infiscal
+      SECRET_PROVIDER: infisical
       SECRET_PROVIDER_SITE_URL: https://eu.infisical.com
       SECRET_PROVIDER_CLIENT_ID: 9cb50efa-04df-4067-a5bf-38cdb43ba722
       SECRET_PROVIDER_CLIENT_SECRET_FILE: /run/secrets/infisical_secret
