@@ -11,3 +11,10 @@ timeout: 120
 name: monitoring
 working_dir: monitoring
 compose_files: [compose.yaml]
+
+---
+name: renovate
+working_dir: renovate
+compose_file: [compose.yaml]
+external_secrets:
+  RENOVATE_TOKEN: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:renovate

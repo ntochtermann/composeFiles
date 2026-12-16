@@ -1,0 +1,20 @@
+# docker-compose.yml
+services:
+  renovate:
+    image: renovate/renovate:45.39.1
+    restart: "no"
+    environment:
+      - LOG_LEVEL=info
+      - RENOVATE_CONFIG_FILE=/opt/renovate/config.js
+    configs:
+      - source: renovate_config
+        target: /opt/renovate/config.js
+    volumes:
+      - renovate-cache:/tmp/renovate
+
+configs:
+  renovate_config:
+    file: ./config.js
+
+volumes:
+  renovate-cache:
