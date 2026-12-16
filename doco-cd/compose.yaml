@@ -15,8 +15,7 @@ services:
       SECRET_PROVIDER: infisical
       SECRET_PROVIDER_SITE_URL: https://eu.infisical.com
       SECRET_PROVIDER_CLIENT_ID: 9cb50efa-04df-4067-a5bf-38cdb43ba722
-      TEST: $INFISICAL_SECRET
-      SECRET_PROVIDER_CLIENT_SECRET_FILE: /run/secrets/infisical_secret
+      SECRET_PROVIDER_CLIENT_SECRET: $INFISICAL_SECRET
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - doco-cd_data:/data
