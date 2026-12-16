@@ -18,7 +18,7 @@ services:
       SECRET_PROVIDER_CLIENT_SECRET_FILE: /run/secrets/infisical_secret
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - data:/data
+      - doco-cd_data:/data
     healthcheck: # runs the image's built-in /healthcheck command
       interval: 10s
       timeout: 5s
@@ -30,4 +30,4 @@ secrets:
     file: /opt/doco-cd/infisical_secret
 
 volumes:
-  data:
+  doco-cd_data:
