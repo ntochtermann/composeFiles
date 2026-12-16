@@ -6,3 +6,8 @@ name: doco-cd
 working_dir: doco-cd
 compose_files: [compose.yaml]
 timeout: 120
+
+---
+name: monitoring
+workding_dir: monitoring-stack
+compose_files: [compose.yaml]

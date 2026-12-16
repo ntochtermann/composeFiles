@@ -1,0 +1,14 @@
+services:
+  loki:
+    container_name: $CONTAINER_NAME
+    image: grafana/loki:$VERSION
+    env_file: .env
+    restart: unless-stopped
+    networks:
+      - monitoring
+    volumes:
+      - $DATA_PATH/config:/etc/loki:ro
+      - loki_data:/loki
+
+volumes:
+  loki_data:
