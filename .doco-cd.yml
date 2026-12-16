@@ -9,5 +9,5 @@ timeout: 120
 
 ---
 name: monitoring
-workding_dir: monitoring
+working_dir: monitoring
 compose_files: [compose.yaml]
