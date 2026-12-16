@@ -17,4 +17,5 @@ name: renovate
 working_dir: renovate
 compose_file: [compose.yaml]
 external_secrets:
-  RENOVATE_TOKEN: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:renovate
+  FORGEJO_TOKEN: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:Renovate/FORGEJO_TOKEN
+  GITHUB_TOKEN: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:Renovate/GITHUB_TOKEN
