@@ -10,9 +10,13 @@ services:
         - url: https://git.nick02.eu/nick/composefiles.git
           reference: main
           interval: 300
+      SECRET_PROVIDER: infiscal
+      SECRET_PROVIDER_SITE_URL: https://eu.infisical.com
+      SECRET_PROVIDER_CLIENT_ID: 9cb50efa-04df-4067-a5bf-38cdb43ba722
+      SECRET_PROVIDER_CLIENT_SECRET: $INFISICAL_SECRET
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - data:/data
+      - doco-cd_data:/data
     healthcheck: # runs the image's built-in /healthcheck command
       interval: 10s
       timeout: 5s
@@ -20,4 +24,4 @@ services:
       retries: 3
 
 volumes:
-  data:
+  doco-cd_data:
