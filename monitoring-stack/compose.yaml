@@ -11,11 +11,12 @@ services:
 
 configs:
   prometheus_config:
-    file: ./prometheus/prometheus.yaml
+    file: ./prometheus/prometheus.yml
 
 volumes:
   prometheus_data:
 
 networks:
   monitoring:
+    name: monitoring
     attachable: true
