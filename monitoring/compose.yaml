@@ -20,6 +20,11 @@ services:
     configs:
       - source: loki_config
         target: /etc/loki/local-config.yaml
+    labels:
+      - metrics.enable=true
+      - metrics.port=3100
+    ports:
+      - 3100:3100
     volumes:
       - loki_data:/loki
     healthcheck:
