@@ -2,7 +2,7 @@
 services:
   renovate:
     image: renovate/renovate:45.40.0@sha256:a56c3d56061edb157b6ecf19bd9d4317138c90f3599828a93bd7b19b574da707
-    restart: unless-stopped
+    restart: no
     environment:
       LOG_LEVEL: info
       RENOVATE_CONFIG_FILE: /opt/renovate/config.js
@@ -13,6 +13,10 @@ services:
         target: /opt/renovate/config.js
     volumes:
       - renovate-cache:/tmp/renovate
+    labels:
+      cd.doco.job.enabled: "true"
+      cd.doco.job.schedule: "0 3 * * *"
+      cd.doco.job.execution_mode: "one_off"
 
 configs:
   renovate_config:
