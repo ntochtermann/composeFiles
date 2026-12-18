@@ -1,6 +1,6 @@
 services:
   caddy:
-    image: git.nick02.eu/nick/caddy:2.11.2
+    image: git.nick02.eu/nick/caddy:2.11.2@sha256:759ea7b5fbedf68256890b06beedc9e66f40001436a2ef291dc39b1512523301
     restart: unless-stopped
     networks:
       - proxy
