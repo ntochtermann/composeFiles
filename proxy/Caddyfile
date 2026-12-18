@@ -6,3 +6,39 @@
 		token {$DESEC_TOKEN}
 	}
 }
+
+metrics.nick02.eu {
+	encode zstd gzip
+	header / {
+		Strict-Transport-Security "max-age=31536000;"
+		X-XSS-Protection "0"
+		X-Frame-Options "DENY"
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		-Server
+		-X-Powered-By
+		-Last-Modified
+	}
+
+	reverse_proxy monitoring-prometheus-1:9090 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+logs.nick02.eu {
+	encode zstd gzip
+	header / {
+		Strict-Transport-Security "max-age=31536000;"
+		X-XSS-Protection "0"
+		X-Frame-Options "DENY"
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		-Server
+		-X-Powered-By
+		-Last-Modified
+	}
+
+	reverse_proxy monitoring-loki-1:3100 {
+		header_up X-Real-IP {remote_host}
+	}
+}
