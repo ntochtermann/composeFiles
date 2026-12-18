@@ -39,7 +39,7 @@ services:
       retries: 5
 
   grafana:
-    image: grafana/grafana:13.3.3-slim
+    image: grafana/grafana:13.3.3-slim@sha256:786122366878eb813d834cb5edffeaa4d42df5014ca64adfee257e51c4dfd535
     restart: unless-stopped
     ports:
       - 3000:3000
