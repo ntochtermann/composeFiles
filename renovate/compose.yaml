@@ -15,8 +15,7 @@ services:
       - renovate-cache:/tmp/renovate
     labels:
       cd.doco.job.enabled: "true"
-      cd.doco.job.schedule: "0 3 * * *"
-      cd.doco.job.execution_mode: "one_off"
+      cd.doco.job.schedule: "*/30 * * * *"
 
 configs:
   renovate_config:
