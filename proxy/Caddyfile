@@ -42,3 +42,21 @@ logs.nick02.eu {
 		header_up X-Real-IP {remote_host}
 	}
 }
+
+grafana2.nick02.eu {
+	encode zstd gzip
+	header / {
+		Strict-Transport-Security "max-age=31536000;"
+		X-XSS-Protection "0"
+		X-Frame-Options "DENY"
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		-Server
+		-X-Powered-By
+		-Last-Modified
+	}
+
+	reverse_proxy monitoring-grafana-1:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}
