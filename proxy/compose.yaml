@@ -1,0 +1,43 @@
+services:
+  caddy:
+    image: git.nick02.eu/nick/caddy:2.11.2
+    restart: unless-stopped
+    networks:
+      - proxy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+      - 2019:2019
+    environment:
+      DESEC_TOKEN: $DESEC_TOKEN
+    configs:
+      - source: caddyfile
+        target: /etc/caddy/Caddyfile
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    healthcheck:
+      test: ["CMD", "caddy", "version"]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      start_interval: 5s
+    labels:
+      metrics.enabled: true
+      metrics.port: 2019
+
+configs:
+  caddyfile:
+    file: ./Caddyfile
+
+networks:
+  proxy:
+    attachable: true
+    enable_ipv6: true
+    name: proxy
+
+volumes:
+  caddy_data:
+  caddy_config:

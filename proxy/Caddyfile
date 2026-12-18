@@ -1,0 +1,8 @@
+{
+    metrics
+
+	email nick@tochtermann.zip
+	acme_dns desec {
+		token {$DESEC_TOKEN}
+	}
+}

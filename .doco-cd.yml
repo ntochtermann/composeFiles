@@ -10,6 +10,13 @@ external_secrets:
   INFISICAL_SECRET: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:INFISICAL_SECRET
 
 ---
+name: proxy
+working_dir: proxy
+compose_files: [compose.yaml]
+external_secrets:
+  DESEC_TOKEN: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/Proxy/DESEC_TOKEN
+
+---
 name: monitoring
 working_dir: monitoring
 compose_files: [compose.yaml]
