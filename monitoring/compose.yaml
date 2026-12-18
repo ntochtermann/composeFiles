@@ -40,8 +40,11 @@ services:
 
   grafana:
     image: grafana/grafana:13.3.3-distroless-slim
-    env_file: .env
     restart: unless-stopped
+    ports:
+      - 3000:3000
+    networks:
+      - proxy
     volumes:
       - grafana_data:/var/lib/grafana
     healthcheck:
@@ -50,6 +53,9 @@ services:
       timeout: 5s
       start_period: 20s
       retries: 3
+    labels:
+      - metrics.enable=true
+      - metrics.port=3100
 
 configs:
   prometheus_config:
