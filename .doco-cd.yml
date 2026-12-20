@@ -8,6 +8,7 @@ compose_files: [compose.yaml]
 timeout: 120
 external_secrets:
   INFISICAL_SECRET: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:INFISICAL_SECRET
+  MAIL_PASSWORD: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:MAIL_PASSWORD
 
 ---
 name: proxy

@@ -10,7 +10,7 @@ services:
     environment:
       APPRISE_API_URL: http://apprise.nick02.eu:8000/notify
       APPRISE_NOTIFY_LEVEL: success
-      APPRISE_NOTIFY_URLS: "mailtos://no-reply%40nick02.eu:$MAIL_PASSWORD@smtp.forwardemail.net/nick%40tochtermann.zip"
+      APPRISE_NOTIFY_URLS: mailtos://no-reply:$MAIL_PASSWORD@nick02.eu/nick%40tochtermann.zip?smtp=smtp.forwardemail.net
       TZ: Europe/Berlin
       SELF_UPDATE_ENABLED: "true"
       SELF_UPDATE_STRATEGY: auto
