@@ -4,6 +4,8 @@ services:
     ports:
       - "8000:8000"
     env_file: .env
+    networks:
+      - proxy
     volumes:
       - apprise_config:/config
       - apprise_attach:/attach
