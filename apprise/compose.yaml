@@ -7,9 +7,6 @@ services:
       APPRISE_STATEFUL_MODE: simple
       APPRISE_WORKER_COUNT: 1
       APPRISE_DEFAULT_FORMAT: "text"
-      APPRISE_AUTH_REQUIRED: yes
-      APPRISE_USER: $APPRISE_USER
-      APPRISE_PASSWORD: $APPRISE_PASSWORD
       APPRISE_WEB_AUTH_SECRET: $APPRISE_WEB_AUTH_SECRET
     volumes:
       - apprise_config:/config

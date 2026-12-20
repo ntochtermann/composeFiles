@@ -37,4 +37,3 @@ working_dir: apprise
 compose_file: [compose.yaml]
 external_secrets_paths:
   - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/Apprise/
-destroy: true
