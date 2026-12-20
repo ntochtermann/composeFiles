@@ -3,11 +3,7 @@ services:
     image: caronc/apprise:2.4.0@sha256:f45f635d939ec647b5f99a410020ee8fc17eea122290137072d3b5825af0703f
     ports:
       - "8000:8000"
-    environment:
-      APPRISE_STATEFUL_MODE: simple
-      APPRISE_WORKER_COUNT: 1
-      APPRISE_DEFAULT_FORMAT: "text"
-      APPRISE_WEB_AUTH_SECRET: $APPRISE_WEB_AUTH_SECRET
+    env_file: .env
     volumes:
       - apprise_config:/config
       - apprise_attach:/attach
