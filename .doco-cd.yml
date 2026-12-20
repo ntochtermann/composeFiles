@@ -30,3 +30,10 @@ compose_file: [compose.yaml]
 external_secrets:
   FORGEJO_TOKEN: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/Renovate/FORGEJO_TOKEN
   GITHUB_TOKEN: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/Renovate/GITHUB_TOKEN
+
+---
+name: apprise
+working_dir: apprise
+compose_file: [compose.yaml]
+external_secrets_paths:
+  - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/Apprise/

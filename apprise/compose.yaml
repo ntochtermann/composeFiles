@@ -1,0 +1,30 @@
+services:
+  apprise:
+    image: caronc/apprise:2.4.0@sha256:f45f635d939ec647b5f99a410020ee8fc17eea122290137072d3b5825af0703f
+    ports:
+      - "8000:8000"
+    environment:
+      APPRISE_STATEFUL_MODE: simple
+      APPRISE_WORKER_COUNT: 1
+      APPRISE_DEFAULT_FORMAT: "text"
+      APPRISE_AUTH_REQUIRED: yes
+      APPRISE_USER: $APPRISE_USER
+      APPRISE_PASSWORD: $APPRISE_PASSWORD
+      APPRISE_WEB_AUTH_SECRET: $APPRISE_WEB_AUTH_SECRET
+    volumes:
+      - apprise_config:/config
+      - apprise_attach:/attach
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "curl -fsS http://localhost:8000/status >/dev/null || exit 1",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  apprise_config:
+  apprise_attach:
