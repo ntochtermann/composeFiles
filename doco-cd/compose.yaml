@@ -9,6 +9,9 @@ services:
     ports:
       - 9120:9120
     environment:
+      APPRISE_API_URL: https://apprise.nick02.eu/notify
+      APPRISE_NOTIFY_LEVEL: success
+      APPRISE_NOTIFY_URLS: "mailtos://no-reply%40nick02.eu:$MAIL_PASSWORD@smtp.forwardemail.net/nick%40tochtermann.zip"
       TZ: Europe/Berlin
       SELF_UPDATE_ENABLED: "true"
       SELF_UPDATE_STRATEGY: auto
