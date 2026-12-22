@@ -7,7 +7,6 @@
     ":separateMajorReleases"
   ],
   "labels": ["dependencies"],
-  "automergeSchedule": ["* 3-7 * * *"],
   "platformAutomerge": false,
   "packageRules": [
     {
@@ -16,7 +15,8 @@
     },
     {
       "matchUpdateTypes": ["minor"],
-      "automerge": false
+      "automerge": true,
+      "automergeSchedule": ["* 3-7 * * *"]
     },
     {
       "matchUpdateTypes": ["major"],
