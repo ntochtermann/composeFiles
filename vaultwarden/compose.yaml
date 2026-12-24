@@ -13,7 +13,7 @@ services:
     networks:
       - proxy
     volumes:
-      - vaultwarden_data/:/data/
+      - vaultwarden_data:/data/
 
 networks:
   proxy:
