@@ -1,7 +1,7 @@
 # docker-compose.yml
 services:
   renovate:
-    image: renovate/renovate:45.49.0@sha256:2dedb46162e1dc169b6e6a6994cd9bfbad71d709e7a947939b76555d2ef11c7f
+    image: renovate/renovate:45.51.0@sha256:0e5df769fac0af59861dea49322011caf1fbb52782e45202c541eaf1490645a2
     restart: no
     environment:
       LOG_LEVEL: info
