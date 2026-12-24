@@ -58,7 +58,7 @@ services:
       retries: 3
     labels:
       - metrics.enable=true
-      - metrics.port=3100
+      - metrics.port=3000
 
 configs:
   prometheus_config:
