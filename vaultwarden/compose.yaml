@@ -14,8 +14,6 @@ services:
       - proxy
     volumes:
       - vaultwarden_data:/data/
-    ports:
-      - 8080:80
 
 networks:
   proxy:
