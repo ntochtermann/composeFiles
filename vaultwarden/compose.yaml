@@ -1,0 +1,23 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.37.4
+    env_file: .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+      start_interval: 5s
+    networks:
+      - proxy
+    volumes:
+      - vaultwarden_data:/data/
+
+networks:
+  proxy:
+    external: true
+
+volumes:
+  vaultwarden_data:
