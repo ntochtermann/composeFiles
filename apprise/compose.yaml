@@ -23,5 +23,5 @@ networks:
     external: true
 
 volumes:
-  apprise_config:
   apprise_attach:
+  apprise_config:
