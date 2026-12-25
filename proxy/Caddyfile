@@ -77,6 +77,6 @@ vault.tochtermann.zip {
 	import proxied vaultwarden-vaultwarden-1:80
 }
 
-git.nick02.eu {
+git2.nick02.eu {
 	import proxied forgejo-app-1:3000
 }
