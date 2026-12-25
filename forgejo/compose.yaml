@@ -1,8 +1,45 @@
 services:
+  db:
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    restart: unless-stopped
+    env_file: ./db/.env
+    networks:
+      - forgejo
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
+      start_period: 20s
+      interval: 1m30s
+      retries: 5
+      timeout: 5s
+
+  cache:
+    image: valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
+    restart: unless-stopped
+    networks:
+      - forgejo
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
+      start_period: 20s
+      interval: 30s
+      retries: 5
+      timeout: 3s
+
   app:
     image: codeberg.org/forgejo/forgejo:17.0.5@sha256:cc87192575a363d76959d00d45a59d6412e965b48f06d43dca326fbbfaa0a8c5
     restart: unless-stopped
     env_file: ./app/.env
+    networks:
+      - proxy
+      - forgejo
+    volumes:
+      - app:/data
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000"]
       interval: 1m30s
@@ -10,50 +47,12 @@ services:
       retries: 3
       start_period: 40s
       start_interval: 5s
-    networks:
-      - proxy
-      - forgejo
-    volumes:
-      - app:/data
-      - /etc/timezone:/etc/timezone:ro
-    depends_on:
-      db:
-        condition: service_healthy
-      cache:
-        condition: service_healthy
-
-  cache:
-    image: valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
-      start_period: 20s
-      interval: 30s
-      retries: 5
-      timeout: 3s
-    networks:
-      - forgejo
-
-  db:
-    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
-    env_file: ./db/.env
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
-      start_period: 20s
-      interval: 1m30s
-      retries: 5
-      timeout: 5s
-    restart: unless-stopped
-    networks:
-      - forgejo
-    volumes:
-      - db:/var/lib/postgresql/data
 
 networks:
-  proxy:
-    external: true
   forgejo:
     name: forgejo
+  proxy:
+    external: true
 
 volumes:
   app:
