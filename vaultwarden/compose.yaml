@@ -1,8 +1,19 @@
 services:
   vaultwarden:
     image: vaultwarden/server:1.38.0-alpine@sha256:2a74f1a9c84a5c51a516e506628b0ceadc4b86d59612857a724f4a0f91aa9707
+    user: 10001:10001
     env_file: .env
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+          pids: 100
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost"]
       interval: 1m30s
@@ -13,11 +24,11 @@ services:
     networks:
       - proxy
     volumes:
-      - vaultwarden_data:/data/
+      - data:/data/
 
 networks:
   proxy:
     external: true
 
 volumes:
-  vaultwarden_data:
+  data:

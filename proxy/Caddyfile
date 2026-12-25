@@ -86,7 +86,7 @@ vault.tochtermann.zip {
 	route /admin* {
 		import lan-only
 	}
-	import proxied vaultwarden-vaultwarden-1:80
+	import proxied vaultwarden-vaultwarden-1:8080
 }
 
 git2.nick02.eu {
