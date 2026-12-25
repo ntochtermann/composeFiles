@@ -36,13 +36,11 @@ services:
   grafana:
     image: grafana/grafana:13.4.1-slim@sha256:71d6021847b5a4699e9cc1559a90325e978189fff475cd5008d8e7be248dfe91
     restart: unless-stopped
+    env_file: ./grafana/.env
     networks:
       - proxy
     volumes:
       - grafana_data:/var/lib/grafana
-    environment:
-      GF_SECURITY_ADMIN_PASSWORD: $ADMIN_PASSWORD
-      GF_SECURITY_SECRET_KEY: $GRAFANA_SECRET_KEY
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
       interval: 30s
@@ -51,16 +49,16 @@ services:
       retries: 3
 
 configs:
-  prometheus_config:
-    file: ./prometheus/prometheus.yml
   loki_config:
     file: ./loki/local-config.yaml
+  prometheus_config:
+    file: ./prometheus/prometheus.yml
 
 networks:
   proxy:
     external: true
 
 volumes:
-  prometheus_data:
-  loki_data:
   grafana_data:
+  loki_data:
+  prometheus_data:
