@@ -2,7 +2,7 @@ services:
   app:
     image: codeberg.org/forgejo/forgejo:17.0.1
     restart: unless-stopped
-    env_file: .env
+    env_file: ./app/.env
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000"]
       interval: 1m30s
@@ -38,7 +38,7 @@ services:
 
   db:
     image: postgres:16.16
-    env_file: .env
+    env_file: ./db/.env
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
       start_period: 20s
