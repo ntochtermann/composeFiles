@@ -27,27 +27,27 @@ external_secrets_paths:
 ---
 name: renovate
 working_dir: renovate
-compose_file: [compose.yaml]
+compose_files: [compose.yaml]
 external_secrets_paths:
   - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/Renovate/
 
 ---
 name: apprise
 working_dir: apprise
-compose_file: [compose.yaml]
+compose_files: [compose.yaml]
 external_secrets_paths:
   - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/Apprise/
 
 ---
 name: vaultwarden
 working_dir: vaultwarden
-compose_file: [compose.yaml]
+compose_files: [compose.yaml]
 external_secrets_paths:
   - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/vaultwarden/
 
 ---
 name: forgejo
 working_dir: forgejo
-compose_file: [compose.yaml]
+compose_files: [compose.yaml]
 external_secrets_paths:
   - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/forgejo/
