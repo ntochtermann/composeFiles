@@ -86,7 +86,20 @@ vault.tochtermann.zip {
 	route /admin* {
 		import lan-only
 	}
-	import proxied vaultwarden-vaultwarden-1:8080
+
+	import access-log
+
+	header {
+		Strict-Transport-Security "max-age=31536000;"
+		-Server
+		-X-Powered-By
+	}
+
+	encode zstd gzip
+
+	reverse_proxy vaultwarden-vaultwarden-1:8080 {
+		header_up X-Real-IP {remote_host}
+	}
 }
 
 git2.nick02.eu {
