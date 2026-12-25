@@ -6,5 +6,5 @@ module.exports = {
   onboardingConfig: {
     extends: ["config:best-practices"],
   },
-  gitAuthor: "Renovate Bot <renovate-bot@example.com>",
+  gitAuthor: "Renovate Bot <no-reply@nick02.eu>",
 };
