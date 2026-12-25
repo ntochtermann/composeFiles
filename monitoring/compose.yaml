@@ -22,11 +22,6 @@ services:
     configs:
       - source: loki_config
         target: /etc/loki/local-config.yaml
-    labels:
-      - metrics.enable=true
-      - metrics.port=3100
-    ports:
-      - 3100:3100
     networks:
       - proxy
     volumes:
@@ -41,8 +36,6 @@ services:
   grafana:
     image: grafana/grafana:13.4.1-slim@sha256:71d6021847b5a4699e9cc1559a90325e978189fff475cd5008d8e7be248dfe91
     restart: unless-stopped
-    ports:
-      - 3000:3000
     networks:
       - proxy
     volumes:
@@ -56,9 +49,6 @@ services:
       timeout: 5s
       start_period: 20s
       retries: 3
-    labels:
-      - metrics.enable=true
-      - metrics.port=3000
 
 configs:
   prometheus_config:

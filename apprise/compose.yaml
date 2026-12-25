@@ -1,8 +1,6 @@
 services:
   apprise:
     image: caronc/apprise:2.4.0@sha256:f45f635d939ec647b5f99a410020ee8fc17eea122290137072d3b5825af0703f
-    ports:
-      - "8000:8000"
     env_file: .env
     networks:
       - proxy
