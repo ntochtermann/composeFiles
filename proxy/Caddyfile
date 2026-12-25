@@ -74,6 +74,9 @@ apprise.nick02.eu {
 }
 
 vault.tochtermann.zip {
+	route /admin* {
+		import lan-only
+	}
 	import proxied vaultwarden-vaultwarden-1:80
 }
 
