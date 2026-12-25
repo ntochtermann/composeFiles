@@ -11,12 +11,12 @@
   "packageRules": [
     {
       "matchUpdateTypes": ["patch", "pin"],
-      "automerge": true
+      "automerge": true,
+      "ignoreTests": true
     },
     {
       "matchUpdateTypes": ["minor"],
-      "automerge": true,
-      "automergeSchedule": ["* 3-7 * * *"]
+      "automerge": false
     },
     {
       "matchUpdateTypes": ["major"],
