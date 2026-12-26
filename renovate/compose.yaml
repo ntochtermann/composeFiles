@@ -3,6 +3,14 @@ services:
   renovate:
     image: renovate/renovate:45.51.0@sha256:0e5df769fac0af59861dea49322011caf1fbb52782e45202c541eaf1490645a2
     restart: no
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+          pids: 300
     env_file: .env
     configs:
       - source: renovate_config

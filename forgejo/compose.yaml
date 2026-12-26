@@ -2,6 +2,14 @@ services:
   db:
     image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+          pids: 200
     env_file: ./db/.env
     networks:
       - forgejo
@@ -17,6 +25,14 @@ services:
   cache:
     image: valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+          pids: 100
     environment:
       VALKEY_EXTRA_FLAGS: "--dir /data --appendonly yes --appendfsync everysec --save 60 1"
     networks:
@@ -33,6 +49,14 @@ services:
   app:
     image: codeberg.org/forgejo/forgejo:17.0.5@sha256:cc87192575a363d76959d00d45a59d6412e965b48f06d43dca326fbbfaa0a8c5
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+          pids: 300
     env_file: ./app/.env
     networks:
       - proxy
@@ -55,6 +79,14 @@ services:
   backup:
     image: git.nick02.eu/nick/restic:0.20.0@sha256:c0f86ee7a4a3220d17c15351d9b7b7066dfa45c2c4cf1f1326aa5c087db9f325
     restart: no
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 1G
+          pids: 100
     env_file: ./backup/.env
     entrypoint: ["/bin/sh", "/scripts/backup-entrypoint.sh"]
     networks:

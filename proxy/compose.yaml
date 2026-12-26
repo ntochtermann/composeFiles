@@ -2,6 +2,14 @@ services:
   caddy:
     image: git.nick02.eu/nick/caddy:2.11.9@sha256:d98a5049d0de01fd0b59c8238840cd6da6f64b9568255faad26f6fdaf6a90b11
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 1G
+          pids: 200
     env_file: .env
     configs:
       - source: caddyfile
