@@ -26,6 +26,23 @@ services:
     volumes:
       - data:/data/
 
+  backup:
+    image: restic/restic:0.20.0@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
+    restart: no
+    env_file: ./backup/.env
+    volumes:
+      - data:/data:ro
+      - /opt/backups/:/root/.ssh/:ro
+    command: ["backup", "--tag", "vaultwarden", "/data"]
+    labels:
+      cd.doco.job.enabled: "true"
+      cd.doco.job.schedule: "*/30 * * * *"
+      cd.doco.job.execution_mode: "one_off"
+      cd.doco.job.skip_running: "true"
+      cd.doco.job.stop_services: "vaultwarden"
+      cd.doco.job.timeout: "1h"
+      cd.doco.job.notify_on: "failure"
+
 networks:
   proxy:
     external: true
