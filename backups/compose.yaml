@@ -1,0 +1,19 @@
+services:
+  backup:
+    image: restic/restic:0.20.0@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
+    user: 10001:10001
+    restart: no
+    environment:
+      HOME: /tmp
+      RESTIC_CACHE_DIR: /tmp/restic-cache
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,mode=1777
+    volumes:
+      - /opt/backups/:/tmp/.ssh/:ro
+    labels:
+      cd.doco.job.enabled: "true"
+      cd.doco.job.schedule: "0 3 * * *"
+      cd.doco.job.execution_mode: "one_off"
+      cd.doco.job.skip_running: "true"
+      cd.doco.job.timeout: "1h"
+      cd.doco.job.notify_on: "failure"
