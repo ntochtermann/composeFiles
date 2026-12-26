@@ -32,6 +32,7 @@ services:
     env_file: ./backup/.env
     volumes:
       - data:/data:ro
+      - restic-cache:/root/.cache/restic
       - /opt/backups/:/root/.ssh/:ro
     command: ["backup", "--tag", "vaultwarden", "--host", "vaultwarden", "/data"]
     labels:
@@ -49,3 +50,4 @@ networks:
 
 volumes:
   data:
+  restic-cache:

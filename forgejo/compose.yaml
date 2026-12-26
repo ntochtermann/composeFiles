@@ -62,7 +62,8 @@ services:
     volumes:
       - app:/data:ro
       - cache:/var/lib/valkey:ro
-      - forgejo-backup:/backup
+      - backup:/backup
+      - restic-cache:/tmp/restic-cache
       - /opt/backups/:/root/.ssh/:ro
       - ./backup/backup-entrypoint.sh:/scripts/backup-entrypoint.sh:ro
     labels:
@@ -84,4 +85,5 @@ volumes:
   app:
   cache:
   db:
-  forgejo-backup:
+  backup:
+  restic-cache:

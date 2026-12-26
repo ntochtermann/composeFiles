@@ -5,6 +5,7 @@ services:
     env_file: .env
     volumes:
       - /opt/backups/:/root/.ssh/:ro
+      - restic-cache:/root/.cache/restic
     command: ["check"]
     labels:
       cd.doco.job.enabled: "true"
@@ -20,6 +21,7 @@ services:
     env_file: .env
     volumes:
       - /opt/backups/:/root/.ssh/:ro
+      - restic-cache:/root/.cache/restic
     command: ["forget", "--keep-daily", "7", "--keep-weekly", "4", "--keep-monthly", "6", "--prune"]
     labels:
       cd.doco.job.enabled: "true"
@@ -28,3 +30,6 @@ services:
       cd.doco.job.skip_running: "true"
       cd.doco.job.timeout: "4h"
       cd.doco.job.notify_on: "failure"
+
+volumes:
+  restic-cache:
