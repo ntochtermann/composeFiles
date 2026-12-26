@@ -36,7 +36,7 @@ services:
     command: ["backup", "--tag", "vaultwarden", "/data"]
     labels:
       cd.doco.job.enabled: "true"
-      cd.doco.job.schedule: "*/30 * * * *"
+      cd.doco.job.schedule: "0 3 * * *"
       cd.doco.job.execution_mode: "one_off"
       cd.doco.job.skip_running: "true"
       cd.doco.job.stop_services: "vaultwarden"
