@@ -8,7 +8,7 @@ services:
     command: ["check"]
     labels:
       cd.doco.job.enabled: "true"
-      cd.doco.job.schedule: "0 4 * * *"
+      cd.doco.job.schedule: "0 5 * * *"
       cd.doco.job.execution_mode: "one_off"
       cd.doco.job.skip_running: "true"
       cd.doco.job.timeout: "2h"
@@ -23,7 +23,7 @@ services:
     command: ["forget", "--keep-daily", "7", "--keep-weekly", "4", "--keep-monthly", "6", "--prune"]
     labels:
       cd.doco.job.enabled: "true"
-      cd.doco.job.schedule: "0 6 * * 0"
+      cd.doco.job.schedule: "0 8 * * 0"
       cd.doco.job.execution_mode: "one_off"
       cd.doco.job.skip_running: "true"
       cd.doco.job.timeout: "4h"
