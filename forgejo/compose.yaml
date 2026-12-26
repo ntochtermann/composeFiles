@@ -17,8 +17,12 @@ services:
   cache:
     image: valkey/valkey:9.2.2-alpine@sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
     restart: unless-stopped
+    environment:
+      VALKEY_EXTRA_FLAGS: "--dir /data --appendonly yes --appendfsync everysec --save 60 1"
     networks:
       - forgejo
+    volumes:
+      - cache:/data
     healthcheck:
       test: ["CMD-SHELL", "redis-cli ping | grep PONG"]
       start_period: 20s
@@ -48,6 +52,28 @@ services:
       start_period: 40s
       start_interval: 5s
 
+  backup:
+    image: git.nick02.eu/nick/restic:0.20.0@sha256:c0f86ee7a4a3220d17c15351d9b7b7066dfa45c2c4cf1f1326aa5c087db9f325
+    restart: no
+    env_file: ./backup/.env
+    entrypoint: ["/bin/sh", "/scripts/backup-entrypoint.sh"]
+    networks:
+      - forgejo
+    volumes:
+      - app:/data:ro
+      - cache:/var/lib/valkey:ro
+      - forgejo-backup:/backup
+      - /opt/backups/:/root/.ssh/:ro
+      - ./backup/backup-entrypoint.sh:/scripts/backup-entrypoint.sh:ro
+    labels:
+      cd.doco.job.enabled: "true"
+      cd.doco.job.schedule: "0 2 * * *"
+      cd.doco.job.execution_mode: "one_off"
+      cd.doco.job.skip_running: "true"
+      cd.doco.job.stop_services: "app,cache"
+      cd.doco.job.timeout: "2h"
+      cd.doco.job.notify_on: "failure"
+
 networks:
   forgejo:
     name: forgejo
@@ -56,4 +82,6 @@ networks:
 
 volumes:
   app:
+  cache:
   db:
+  forgejo-backup:

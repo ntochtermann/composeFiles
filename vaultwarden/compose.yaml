@@ -33,7 +33,7 @@ services:
     volumes:
       - data:/data:ro
       - /opt/backups/:/root/.ssh/:ro
-    command: ["backup", "--tag", "vaultwarden", "/data"]
+    command: ["backup", "--tag", "vaultwarden", "--host", "vaultwarden", "/data"]
     labels:
       cd.doco.job.enabled: "true"
       cd.doco.job.schedule: "0 3 * * *"
