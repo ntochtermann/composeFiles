@@ -11,6 +11,13 @@ external_secrets:
   MAIL_PASSWORD: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:MAIL_PASSWORD
 
 ---
+name: backups
+working_dir: backups
+compose_files: [compose.yaml]
+external_secrets_paths:
+  - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/backups/
+
+---
 name: proxy
 working_dir: proxy
 compose_files: [compose.yaml]
