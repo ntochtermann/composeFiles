@@ -32,7 +32,6 @@ networks:
     external: true
   metrics:
     external: true
-    name: metrics
 
 volumes:
   apprise_attach:

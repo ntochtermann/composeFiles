@@ -43,7 +43,6 @@ networks:
     name: proxy
   metrics:
     external: true
-    name: metrics
 
 volumes:
   caddy_config:
