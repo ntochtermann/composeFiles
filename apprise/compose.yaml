@@ -12,6 +12,7 @@ services:
     env_file: .env
     networks:
       - proxy
+      - metrics
     volumes:
       - apprise_config:/config
       - apprise_attach:/attach
@@ -28,6 +29,8 @@ services:
 
 networks:
   proxy:
+    external: true
+  metrics:
     external: true
 
 volumes:

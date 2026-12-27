@@ -36,6 +36,8 @@ external_secrets:
 name: monitoring
 working_dir: monitoring
 compose_files: [compose.yaml]
+external_secrets:
+  FORGEJO_METRICS_TOKEN: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/forgejo/METRICS_TOKEN
 external_secrets_paths:
   - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/Grafana/
 

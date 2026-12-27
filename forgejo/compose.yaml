@@ -61,6 +61,7 @@ services:
     networks:
       - proxy
       - forgejo
+      - metrics
     volumes:
       - app:/data
     depends_on:
@@ -111,6 +112,8 @@ networks:
   forgejo:
     name: forgejo
   proxy:
+    external: true
+  metrics:
     external: true
 
 volumes:

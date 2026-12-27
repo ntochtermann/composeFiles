@@ -15,6 +15,7 @@ services:
         target: /etc/prometheus/prometheus.yml
     networks:
       - proxy
+      - metrics
     volumes:
       - prometheus_data:/prometheus
     healthcheck:
@@ -40,6 +41,7 @@ services:
         target: /etc/loki/local-config.yaml
     networks:
       - proxy
+      - metrics
     volumes:
       - loki_data:/loki
     healthcheck:
@@ -63,6 +65,7 @@ services:
     env_file: ./grafana/.env
     networks:
       - proxy
+      - metrics
     volumes:
       - grafana_data:/var/lib/grafana
     healthcheck:
@@ -81,6 +84,9 @@ configs:
 networks:
   proxy:
     external: true
+  metrics:
+    name: metrics
+    attachable: true
 
 volumes:
   grafana_data:
