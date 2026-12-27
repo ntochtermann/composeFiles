@@ -106,6 +106,6 @@ vault.tochtermann.zip {
 	}
 }
 
-git2.nick02.eu {
+git.nick02.eu {
 	import proxied forgejo-app-1:3000
 }
