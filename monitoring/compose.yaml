@@ -13,8 +13,6 @@ services:
     configs:
       - source: prometheus_config
         target: /etc/prometheus/prometheus.yml
-      - source: forgejo_metrics_token
-        target: /run/secrets/forgejo_metrics_token
     networks:
       - proxy
       - metrics
@@ -82,8 +80,6 @@ configs:
     file: ./loki/local-config.yaml
   prometheus_config:
     file: ./prometheus/prometheus.yml
-  forgejo_metrics_token:
-    content: "${FORGEJO_METRICS_TOKEN:?FORGEJO_METRICS_TOKEN must be set}"
 
 networks:
   proxy:
