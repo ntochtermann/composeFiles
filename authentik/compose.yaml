@@ -1,0 +1,129 @@
+services:
+  db:
+    image: postgres:16.16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+          pids: 200
+    env_file: ./db/.env
+    networks:
+      - auth
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
+      start_period: 20s
+      interval: 1m30s
+      retries: 5
+      timeout: 5s
+
+  server:
+    image: ghcr.io/goauthentik/server:2026.11.1@sha256:14657b22a2a406c7f33bf4884c6bef5ae69ac328fd9e8df183adccd9b28f1c9d
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+          pids: 200
+    command: server
+    env_file: ./authentik/.env
+    shm_size: 512mb
+    networks:
+      - auth
+      - proxy
+    volumes:
+      - data:/data
+      - custom_templates:/templates
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "ak", "healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  worker:
+    image: ghcr.io/goauthentik/server:2026.11.1@sha256:14657b22a2a406c7f33bf4884c6bef5ae69ac328fd9e8df183adccd9b28f1c9d
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2G
+          pids: 200
+    command: worker
+    env_file: ./authentik/.env
+    shm_size: 512mb
+    networks:
+      - auth
+    volumes:
+      - data:/data
+      - certs:/certs
+      - custom_templates:/templates
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "ak", "healthcheck"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  backup:
+    image: git.nick02.eu/nick/restic:0.20.0@sha256:c0f86ee7a4a3220d17c15351d9b7b7066dfa45c2c4cf1f1326aa5c087db9f325
+    restart: no
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 1G
+          pids: 100
+    env_file: ./backup/.env
+    entrypoint: ["/bin/sh", "/scripts/backup-entrypoint.sh"]
+    networks:
+      - auth
+    volumes:
+      - data:/data:ro
+      - custom_templates:/templates:ro
+      - certs:/certs:ro
+      - backup:/backup
+      - restic-cache:/tmp/restic-cache
+      - /opt/backups/:/root/.ssh/:ro
+      - ./backup/backup-entrypoint.sh:/scripts/backup-entrypoint.sh:ro
+    labels:
+      cd.doco.job.enabled: "true"
+      cd.doco.job.schedule: "0 1 * * *"
+      cd.doco.job.execution_mode: "one_off"
+      cd.doco.job.skip_running: "true"
+      cd.doco.job.stop_services: "server,worker"
+      cd.doco.job.timeout: "2h"
+      cd.doco.job.notify_on: "failure"
+
+networks:
+  proxy:
+    external: true
+  auth:
+    name: auth
+
+volumes:
+  certs:
+  db:
+  data:
+  custom_templates:
+  backup:
+  restic-cache:
