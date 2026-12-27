@@ -85,7 +85,7 @@ services:
       start_period: 60s
 
   backup:
-    image: git.nick02.eu/nick/restic:0.20.0@sha256:c0f86ee7a4a3220d17c15351d9b7b7066dfa45c2c4cf1f1326aa5c087db9f325
+    image: git2.nick02.eu/nick/restic:0.20.0@sha256:c0f86ee7a4a3220d17c15351d9b7b7066dfa45c2c4cf1f1326aa5c087db9f325
     restart: no
     security_opt:
       - no-new-privileges:true
