@@ -84,9 +84,9 @@ configs:
 networks:
   proxy:
     external: true
-  # Owned here and shared with metrics-providing containers in other stacks.
   metrics:
     name: metrics
+    attachable: true
 
 volumes:
   grafana_data:
