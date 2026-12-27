@@ -11,6 +11,8 @@ services:
           memory: 1G
           pids: 200
     env_file: .env
+    networks:
+      - metrics
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - doco-cd_data:/data
@@ -19,6 +21,12 @@ services:
       timeout: 5s
       start_period: 15s
       retries: 3
+
+networks:
+  # Owned by the monitoring stack; it must exist before this stack deploys.
+  metrics:
+    external: true
+    name: metrics
 
 volumes:
   doco-cd_data:

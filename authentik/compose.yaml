@@ -39,6 +39,7 @@ services:
     networks:
       - auth
       - proxy
+      - metrics
     volumes:
       - data:/data
       - custom_templates:/templates
@@ -68,6 +69,7 @@ services:
     shm_size: 512mb
     networks:
       - auth
+      - metrics
     volumes:
       - data:/data
       - certs:/certs
@@ -119,6 +121,9 @@ networks:
     external: true
   auth:
     name: auth
+  metrics:
+    external: true
+    name: metrics
 
 volumes:
   certs:

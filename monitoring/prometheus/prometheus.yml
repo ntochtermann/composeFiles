@@ -4,5 +4,51 @@ global:
 
 scrape_configs:
   - job_name: "prometheus"
+    metrics_path: "/metrics"
     static_configs:
       - targets: ["localhost:9090"]
+
+  - job_name: "loki"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["monitoring-loki-1:3100"]
+
+  - job_name: "grafana"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["monitoring-grafana-1:3000"]
+
+  - job_name: "caddy"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["proxy-caddy-1:9090"]
+
+  - job_name: "authentik-server"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["authentik-server-1:9300"]
+
+  - job_name: "authentik-worker"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["authentik-worker-1:9300"]
+
+  - job_name: "doco-cd"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["doco-cd-doco-cd-1:9120"]
+
+  # The token is injected from FORGEJO_METRICS_TOKEN by monitoring/compose.yaml.
+  - job_name: "forgejo"
+    metrics_path: "/metrics"
+    authorization:
+      type: Bearer
+      credentials_file: "/run/secrets/forgejo_metrics_token"
+    static_configs:
+      - targets: ["forgejo-app-1:3000"]
+
+  # Add basic_auth here if APPRISE_AUTH_REQUIRED is enabled.
+  - job_name: "apprise"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets: ["apprise-apprise-1:8000"]

@@ -16,6 +16,7 @@ services:
         target: /etc/caddy/Caddyfile
     networks:
       - proxy
+      - metrics
     ports:
       - 80:80
       - 443:443
@@ -40,6 +41,9 @@ networks:
     attachable: true
     enable_ipv6: true
     name: proxy
+  metrics:
+    external: true
+    name: metrics
 
 volumes:
   caddy_config:
