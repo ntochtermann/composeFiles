@@ -82,6 +82,10 @@ apprise.nick02.eu {
 	import proxied apprise-apprise-1:8000
 }
 
+auth.tochtermann.zip {
+	import proxied authentik-server-1:9000
+}
+
 vault.tochtermann.zip {
 	route /admin* {
 		import lan-only
