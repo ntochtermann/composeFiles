@@ -16,6 +16,7 @@ working_dir: authentik
 compose_files: [compose.yaml]
 external_secrets_paths:
   - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/authentik/
+  - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/backups/
 
 ---
 name: backups

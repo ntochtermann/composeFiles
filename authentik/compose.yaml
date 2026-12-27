@@ -40,7 +40,7 @@ services:
       - auth
       - proxy
     volumes:
-      - media:/media
+      - data:/data
       - custom_templates:/templates
     depends_on:
       db:
@@ -69,7 +69,7 @@ services:
     networks:
       - auth
     volumes:
-      - media:/media
+      - data:/data
       - certs:/certs
       - custom_templates:/templates
     depends_on:
@@ -82,6 +82,38 @@ services:
       retries: 3
       start_period: 60s
 
+  backup:
+    image: git.nick02.eu/nick/restic:0.20.0@sha256:c0f86ee7a4a3220d17c15351d9b7b7066dfa45c2c4cf1f1326aa5c087db9f325
+    restart: no
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 1G
+          pids: 100
+    env_file: ./backup/.env
+    entrypoint: ["/bin/sh", "/scripts/backup-entrypoint.sh"]
+    networks:
+      - auth
+    volumes:
+      - data:/data:ro
+      - custom_templates:/templates:ro
+      - certs:/certs:ro
+      - backup:/backup
+      - restic-cache:/tmp/restic-cache
+      - /opt/backups/:/root/.ssh/:ro
+      - ./backup/backup-entrypoint.sh:/scripts/backup-entrypoint.sh:ro
+    labels:
+      cd.doco.job.enabled: "true"
+      cd.doco.job.schedule: "0 1 * * *"
+      cd.doco.job.execution_mode: "one_off"
+      cd.doco.job.skip_running: "true"
+      cd.doco.job.stop_services: "server,worker"
+      cd.doco.job.timeout: "2h"
+      cd.doco.job.notify_on: "failure"
+
 networks:
   proxy:
     external: true
@@ -91,5 +123,7 @@ networks:
 volumes:
   certs:
   db:
-  media:
+  data:
   custom_templates:
+  backup:
+  restic-cache:
