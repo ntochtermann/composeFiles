@@ -1,6 +1,6 @@
 services:
   caddy:
-    image: git.tochtermann.zip/nick/caddy:2.11.9@sha256:d98a5049d0de01fd0b59c8238840cd6da6f64b9568255faad26f6fdaf6a90b11
+    image: git.tochtermann.zip/infra/caddy:2.11.9@sha256:d98a5049d0de01fd0b59c8238840cd6da6f64b9568255faad26f6fdaf6a90b11
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
