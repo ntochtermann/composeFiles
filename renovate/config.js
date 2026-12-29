@@ -1,6 +1,6 @@
 module.exports = {
   platform: "forgejo",
-  endpoint: "https://git.nick02.eu/api/v1/",
+  endpoint: "https://git.tochtermann.zip/api/v1/",
   token: process.env.RENOVATE_TOKEN,
   autodiscover: true,
   onboardingConfig: {
