@@ -50,7 +50,6 @@ services:
       - source: loki_config
         target: /etc/loki/local-config.yaml
     networks:
-      - proxy
       - metrics
       - monitoring
     volumes:
