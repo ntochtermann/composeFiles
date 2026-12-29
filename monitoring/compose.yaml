@@ -1,7 +1,16 @@
 services:
   prometheus:
     image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.console.libraries=/etc/prometheus/console_libraries
+      - --web.console.templates=/etc/prometheus/consoles
+      # Required for the host-level Alloy instance's remote_write endpoint.
+      - --web.enable-remote-write-receiver
     restart: unless-stopped
+    secrets:
+      - forgejo_metrics_token
     security_opt:
       - no-new-privileges:true
     deploy:
@@ -72,6 +81,8 @@ services:
     volumes:
       - grafana_data:/var/lib/grafana
       - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/provisioning/alerting:/etc/grafana/provisioning/alerting:ro
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
       interval: 30s
@@ -104,6 +115,10 @@ services:
       cd.doco.job.stop_services: "grafana"
       cd.doco.job.timeout: "1h"
       cd.doco.job.notify_on: "failure"
+
+secrets:
+  forgejo_metrics_token:
+    environment: FORGEJO_METRICS_TOKEN
 
 configs:
   loki_config:
