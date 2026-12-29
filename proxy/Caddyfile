@@ -87,7 +87,7 @@ logs.nick02.eu {
 	import proxied monitoring-loki-1:3100
 }
 
-grafana2.nick02.eu {
+grafana.nick02.eu {
 	import proxied monitoring-grafana-1:3000
 }
 

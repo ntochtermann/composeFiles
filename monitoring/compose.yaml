@@ -16,6 +16,7 @@ services:
     networks:
       - proxy
       - metrics
+      - monitoring
     volumes:
       - prometheus_data:/prometheus
     healthcheck:
@@ -42,6 +43,7 @@ services:
     networks:
       - proxy
       - metrics
+      - monitoring
     volumes:
       - loki_data:/loki
     healthcheck:
@@ -66,6 +68,7 @@ services:
     networks:
       - proxy
       - metrics
+      - monitoring
     volumes:
       - grafana_data:/var/lib/grafana
     healthcheck:
@@ -86,6 +89,9 @@ networks:
     external: true
   metrics:
     name: metrics
+    attachable: true
+  monitoring:
+    name: monitoring
     attachable: true
 
 volumes:

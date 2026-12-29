@@ -38,8 +38,10 @@ working_dir: monitoring
 compose_files: [compose.yaml]
 external_secrets:
   FORGEJO_METRICS_TOKEN: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/forgejo/METRICS_TOKEN
+  MAIL_ADDRESS: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:MAIL_ADDRESS
+  MAIL_PASSWORD: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:MAIL_PASSWORD
 external_secrets_paths:
-  - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/Grafana/
+  - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/grafana/
 
 ---
 name: renovate
