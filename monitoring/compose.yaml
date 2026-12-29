@@ -79,6 +79,32 @@ services:
       start_period: 20s
       retries: 3
 
+  backup:
+    image: restic/restic:0.20.0@sha256:93999df80d4ac6cb148e82d2ef1fe6a81996f17ff535e772723538211b31555a
+    restart: no
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 1G
+          pids: 100
+    env_file: ./backup/.env
+    volumes:
+      - grafana_data:/data:ro
+      - restic-cache:/root/.cache/restic
+      - /opt/backups/:/root/.ssh/:ro
+    command: ["backup", "--tag", "grafana", "--host", "grafana", "/data"]
+    labels:
+      cd.doco.job.enabled: "true"
+      cd.doco.job.schedule: "0 4 * * *"
+      cd.doco.job.execution_mode: "one_off"
+      cd.doco.job.skip_running: "true"
+      cd.doco.job.stop_services: "grafana"
+      cd.doco.job.timeout: "1h"
+      cd.doco.job.notify_on: "failure"
+
 configs:
   loki_config:
     file: ./loki/local-config.yaml
@@ -99,3 +125,4 @@ volumes:
   grafana_data:
   loki_data:
   prometheus_data:
+  restic-cache:

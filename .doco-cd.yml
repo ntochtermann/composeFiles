@@ -42,6 +42,7 @@ external_secrets:
   MAIL_PASSWORD: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:MAIL_PASSWORD
 external_secrets_paths:
   - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/grafana/
+  - path: ad1b4994-7198-40b3-9149-1f13853af8ae:prod:/backups/
 
 ---
 name: renovate
