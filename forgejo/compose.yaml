@@ -78,7 +78,7 @@ services:
       start_interval: 5s
 
   backup:
-    image: git.tochtermann.zip/infra/restic:0.20.0@sha256:0ba271a68f42e0842de54993e68389044b5c9191999faef5064a7a3cb261f8ab
+    image: git.tochtermann.zip/infra/restic:0.20.0
     restart: no
     security_opt:
       - no-new-privileges:true
