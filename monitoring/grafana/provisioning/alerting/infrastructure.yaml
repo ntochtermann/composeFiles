@@ -749,7 +749,7 @@ groups:
           type: prometheus
           uid: prometheus
         editorMode: code
-        expr: 100 * rate(node_pressure_cpu_waiting_seconds_total{job="integrations/unix"}[5m])
+        expr: 100 * rate(node_pressure_cpu_waiting_seconds_total{job="integrations/unix"}[5m]) and on(instance) (node_load1{job="integrations/unix"} > on(instance) max by(instance)(machine_cpu_cores{job="integrations/docker"}))
         instant: true
         intervalMs: 1000
         maxDataPoints: 43200
@@ -779,7 +779,7 @@ groups:
         conditions:
         - evaluator:
             params:
-            - 10
+            - 20
             type: gt
           operator:
             type: and
@@ -802,8 +802,8 @@ groups:
     execErrState: Error
     for: 10m
     annotations:
-      summary: CPU pressure on {{ $labels.instance }} is above 10%
-      description: Tasks are spending significant time waiting for CPU, which can indicate saturation even before CPU usage reaches 100%.
+      summary: CPU pressure on {{ $labels.instance }} is above 20% while load exceeds available cores
+      description: CPU pressure exceeds 20% for ten minutes while the one-minute load average is above the host CPU core count, indicating actual contention rather than only container quota stalls.
     labels:
       severity: warning
       category: host
