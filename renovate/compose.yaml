@@ -1,7 +1,7 @@
 # docker-compose.yml
 services:
   renovate:
-    image: renovate/renovate:45.60.7@sha256:2fb0e4337d1151b459aee23f1e296afa8b49d06df7561ffc629305180ddcd485
+    image: renovate/renovate:45.60.9@sha256:6e5f1112fdb171fe1bfaffc24a4a855cf07bb43be113576dba352a3073e14d51
     restart: no
     security_opt:
       - no-new-privileges:true
